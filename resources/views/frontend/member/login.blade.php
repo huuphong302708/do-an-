@@ -3,7 +3,7 @@
 @section('title', 'Login | E-Shopper')
 
 @section('content')
-<section id="form"><!--form-->
+<section id="form">
     <div class="container">
         <div class="row">
             <div class="col-sm-4 col-sm-offset-4">
@@ -36,7 +36,7 @@
                         </span>
                         <button type="submit" class="btn btn-default">Login</button>
                     </form>
-                </div><!--/login form-->
+                </div>
             </div>
         </div>
     </div>

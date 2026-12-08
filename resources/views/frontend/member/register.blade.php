@@ -34,7 +34,7 @@
                         <input type="text" name="phone" placeholder="Phone Number" value="{{ old('phone') }}" />
                         <input type="text" name="address" placeholder="Address" value="{{ old('address') }}" />
 
-                        {{-- Chọn Country lấy từ DB --}}
+                        
                         <select name="id_country" style="margin-bottom: 10px; height: 40px;">
                             <option value="">-- Select Country --</option>
                             @foreach($countries as $country)
@@ -42,7 +42,7 @@
                             @endforeach
                         </select>
 
-                        {{-- Upload Avatar --}}
+                        
                         <input type="file" name="avatar" accept="image/*" style="padding-top: 8px;" />
 
                         <button type="submit" class="btn btn-default">Sign up</button>
@@ -51,5 +51,5 @@
             </div>
         </div>
     </div>
-</section><!--/form-->
+</section>
 @endsection

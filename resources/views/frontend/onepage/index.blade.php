@@ -2,12 +2,12 @@
 
 @section('title', 'Home | E-Shopper')
 
-{{-- Gọi phần Slide banner lên trang chủ --}}
+
 @section('slide')
     @include('frontend.layouts.slide')
 @endsection
 
-{{-- Nội dung chính nằm ở cột bên phải (9 cột) --}}
+
 @section('content')
     <div class="features_items">
         <h2 class="title text-center">Features Items</h2>

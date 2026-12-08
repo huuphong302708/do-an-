@@ -23,7 +23,7 @@
                 </div>
             </div>
         </div>
-    </div><!--/header_top-->
+    </div>
 
     <div class="header-middle">
         <div class="container">
