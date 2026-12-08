@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Models\Country;
-use App\Http\Requests\UpdateProfileRequest;
+use App\Http\Requests\Admin\UpdateProfileRequest;
 
 class UserController extends Controller
 {

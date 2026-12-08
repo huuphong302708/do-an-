@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Admin;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -27,6 +27,7 @@ class UpdateProfileRequest extends FormRequest
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ];
     }
+
     public function messages(): array
     {
         return [
@@ -35,7 +36,6 @@ class UpdateProfileRequest extends FormRequest
             'avatar.image' => ' avatar dung dinh dang anh',
             'avatar.mimes' => ' avatar chi chap nhan duoi dang jpeg, png, jpg, gif',
             'avatar.max' => ' avatar khong duoc lon hon 2MB',
- 
         ];
     }
 }

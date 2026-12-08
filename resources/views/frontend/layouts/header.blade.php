@@ -59,13 +59,13 @@
                 <div class="col-md-8 clearfix">
                     <div class="shop-menu clearfix pull-right">
                         <ul class="nav navbar-nav">
-                            @if(Auth::check())
+                            @if(Auth::check() && Auth::user()->level == 0)
                                 <li><a href="{{ url('/account/update') }}"><i class="fa fa-user"></i> Account</a></li>
                             @endif
                             <li><a href=""><i class="fa fa-star"></i> Wishlist</a></li>
                             <li><a href="{{ url('/checkout') }}"><i class="fa fa-crosshairs"></i> Checkout</a></li>
                             <li><a href="{{ url('/cart') }}"><i class="fa fa-shopping-cart"></i> Cart</a></li>
-                            @if(Auth::check())
+                            @if(Auth::check() && Auth::user()->level == 0)
                                 <li><a href="{{ url('/member/logout') }}"><i class="fa fa-unlock"></i> Logout</a></li>
                             @else
                                 <li><a href="{{ url('/member/login') }}"><i class="fa fa-lock"></i> Login</a></li>
