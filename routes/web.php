@@ -5,30 +5,44 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\Admin\BlogController;
+
 use Illuminate\Support\Facades\Auth;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\MemberController;
 
-Auth::routes();
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/member/register', [MemberController::class, 'showRegister'])->name('member.register');
+Route::post('/member/register', [MemberController::class, 'postRegister']);
 
-Route::prefix('admin')->middleware(['auth'])->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
-    Route::get('/user/profile', [UserController::class, 'profile'])->name('admin.profile');
-    Route::post('/user/profile', [UserController::class, 'update'])->name('admin.profile.update');
+Route::get('/member/login', [MemberController::class, 'showLogin'])->name('member.login');
+Route::post('/member/login', [MemberController::class, 'login']);
+Route::get('/member/logout', [MemberController::class, 'logout'])->name('member.logout');
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 
-    Route::get('/country', [CountryController::class, 'index'])->name('admin.country.index');
-    Route::get('/country/create', [CountryController::class, 'create'])->name('admin.country.create');
-    Route::post('/country/store', [CountryController::class, 'store'])->name('admin.country.store');
-    Route::get('/country/delete/{id}', [CountryController::class, 'delete'])->name('admin.country.delete');
+// Auth::routes();
 
-    Route::get('/blog', [BlogController::class, 'index'])->name('admin.blog.index');
-    Route::get('/blog/create', [BlogController::class, 'create'])->name('admin.blog.create');
-    Route::post('/blog/store', [BlogController::class, 'store'])->name('admin.blog.store');
-    Route::get('/blog/edit/{id}', [BlogController::class, 'edit'])->name('admin.blog.edit');
-    Route::post('/blog/update/{id}', [BlogController::class, 'update'])->name('admin.blog.update');
-    Route::get('/blog/delete/{id}', [BlogController::class, 'delete'])->name('admin.blog.delete');
-});
+// Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+// Route::prefix('admin')->middleware(['auth'])->group(function () {
+//     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+//     Route::get('/user/profile', [UserController::class, 'profile'])->name('admin.profile');
+//     Route::post('/user/profile', [UserController::class, 'update'])->name('admin.profile.update');
+
+//     Route::get('/country', [CountryController::class, 'index'])->name('admin.country.index');
+//     Route::get('/country/create', [CountryController::class, 'create'])->name('admin.country.create');
+//     Route::post('/country/store', [CountryController::class, 'store'])->name('admin.country.store');
+//     Route::get('/country/delete/{id}', [CountryController::class, 'delete'])->name('admin.country.delete');
+
+//     Route::get('/blog', [BlogController::class, 'index'])->name('admin.blog.index');
+//     Route::get('/blog/create', [BlogController::class, 'create'])->name('admin.blog.create');
+//     Route::post('/blog/store', [BlogController::class, 'store'])->name('admin.blog.store');
+//     Route::get('/blog/edit/{id}', [BlogController::class, 'edit'])->name('admin.blog.edit');
+//     Route::post('/blog/update/{id}', [BlogController::class, 'update'])->name('admin.blog.update');
+//     Route::get('/blog/delete/{id}', [BlogController::class, 'delete'])->name('admin.blog.delete');
+// });
+
+
