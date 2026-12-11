@@ -15,6 +15,7 @@
     <link href="{{ asset('frontend/css/animate.css') }}" rel="stylesheet">
     <link href="{{ asset('frontend/css/main.css') }}" rel="stylesheet">
     <link href="{{ asset('frontend/css/responsive.css') }}" rel="stylesheet">
+    <link href="{{ asset('frontend/css/rate.css') }}" rel="stylesheet">
     <!--[if lt IE 9]>
     <script src="{{ asset('frontend/js/html5shiv.js') }}"></script>
     <script src="{{ asset('frontend/js/respond.min.js') }}"></script>

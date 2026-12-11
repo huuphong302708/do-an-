@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\BlogController;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\MemberController;
+use App\Http\Controllers\Frontend\BlogController as FeBlogController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -17,6 +18,13 @@ Route::post('/member/register', [MemberController::class, 'postRegister']);
 Route::get('/member/login', [MemberController::class, 'showLogin'])->name('member.login');
 Route::post('/member/login', [MemberController::class, 'login']);
 Route::get('/member/logout', [MemberController::class, 'logout'])->name('member.logout');
+
+Route::get('/blog', [FeBlogController::class, 'index'])->name('fe.blog.index');
+Route::get('/blog/detail/{id}', [FeBlogController::class, 'detail'])->name('fe.blog.detail');
+
+Route::post('/blog/rate', [FeBlogController::class, 'rate'])->name('fe.blog.rate');
+
+Route::post('/blog/cmt', [FeBlogController::class, 'comment'])->name('fe.blog.cmt');
 
 Route::middleware(['member'])->group(function () {
     Route::get('/account/update', [MemberController::class, 'showAccount'])->name('member.account');

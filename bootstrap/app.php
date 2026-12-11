@@ -13,8 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'admin'  => \App\Http\Middleware\AdminAuthentication::class,
-            'member' => \App\Http\Middleware\MemberAuthentication::class,
+            'admin'  => \App\Http\Middleware\AdminAuth::class,
+            'member' => \App\Http\Middleware\MemberAuth::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
