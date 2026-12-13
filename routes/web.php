@@ -4,11 +4,14 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\CountryController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\BlogController;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\MemberController;
 use App\Http\Controllers\Frontend\BlogController as FeBlogController;
+use App\Http\Controllers\Frontend\ProductController as FeProductController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -27,8 +30,11 @@ Route::post('/blog/rate', [FeBlogController::class, 'rate'])->name('fe.blog.rate
 Route::post('/blog/cmt', [FeBlogController::class, 'comment'])->name('fe.blog.cmt');
 
 Route::middleware(['member'])->group(function () {
-    Route::get('/account/update', [MemberController::class, 'showAccount'])->name('member.account');
-    Route::post('/account/update', [MemberController::class, 'updateAccount'])->name('member.account.update');
+    Route::get('/account/update', [MemberController::class, 'showAccount'])->name('account.update');
+    Route::post('/account/update', [MemberController::class, 'updateAccount'])->name('account.update.post');
+    Route::get('/account/my-product', [FeProductController::class, 'myProduct'])->name('account.my-product');
+    Route::get('/account/add-product', [FeProductController::class, 'create'])->name('account.add-product');
+    Route::post('/account/add-product', [FeProductController::class, 'store'])->name('account.add-product.post');
 });
 
 Auth::routes();
@@ -42,6 +48,16 @@ Route::prefix('admin')->middleware(['admin'])->group(function () {
     Route::get('/country/create', [CountryController::class, 'create'])->name('admin.country.create');
     Route::post('/country/store', [CountryController::class, 'store'])->name('admin.country.store');
     Route::get('/country/delete/{id}', [CountryController::class, 'delete'])->name('admin.country.delete');
+
+    Route::get('/category', [CategoryController::class, 'index'])->name('admin.category.index');
+    Route::get('/category/create', [CategoryController::class, 'create'])->name('admin.category.create');
+    Route::post('/category/store', [CategoryController::class, 'store'])->name('admin.category.store');
+    Route::get('/category/delete/{id}', [CategoryController::class, 'delete'])->name('admin.category.delete');
+
+    Route::get('/brand', [BrandController::class, 'index'])->name('admin.brand.index');
+    Route::get('/brand/create', [BrandController::class, 'create'])->name('admin.brand.create');
+    Route::post('/brand/store', [BrandController::class, 'store'])->name('admin.brand.store');
+    Route::get('/brand/delete/{id}', [BrandController::class, 'delete'])->name('admin.brand.delete');
 
     Route::get('/blog', [BlogController::class, 'index'])->name('admin.blog.index');
     Route::get('/blog/create', [BlogController::class, 'create'])->name('admin.blog.create');

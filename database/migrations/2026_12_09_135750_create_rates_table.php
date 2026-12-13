@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('rates', function (Blueprint $table) {
             $table->id();
             $table->integer('rate');
-            $table->unsignedBigInteger('id_blog');
-            $table->unsignedBigInteger('id_user');
+            $table->integer('id_blog');
+            $table->integer('id_user');
             $table->timestamps();
         });
     }

@@ -5,26 +5,22 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
+use App\Models\Country;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\Frontend\MemberLoginRequest;
+use App\Http\Requests\Frontend\MemberRegisterRequest;
+use App\Http\Requests\Frontend\MemberUpdateRequest;
 
 class MemberController extends Controller
 {
     public function showRegister()
     {
-        $countries = DB::table('countries')->get();
+        $countries = Country::all();
         return view('frontend.member.register', compact('countries'));
     }
 
-    public function postRegister(Request $request)
+    public function postRegister(MemberRegisterRequest $request)
     {
-        $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|email|unique:users,email',
-            'password' => 'required|min:6',
-        ]);
-
         $data = [
             'name'       => $request->name,
             'email'      => $request->email,
@@ -72,21 +68,15 @@ class MemberController extends Controller
         }
 
         $user = Auth::user();
-        $countries = DB::table('countries')->get();
+        $countries = Country::all();
         return view('frontend.member.account', compact('user', 'countries'));
     }
 
-    public function updateAccount(Request $request)
+    public function updateAccount(MemberUpdateRequest $request)
     {
         if (!Auth::check()) {
             return redirect('/member/login');
         }
-
-        $request->validate([
-            'name'     => 'required|string|max:255',
-            'password' => 'nullable|min:6',
-            'avatar'   => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ]);
 
         $userId = Auth::id();
         $user = User::findOrFail($userId);

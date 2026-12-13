@@ -37,7 +37,11 @@
             <div class="row">
                 @if(!request()->is('member/login', 'member/register', 'cart*'))
                     <div class="col-sm-3">
-                        @include('frontend.layouts.menu-left')
+                        @if(Route::is('account.*'))
+                            @include('frontend.layouts.menu-account')
+                        @else
+                            @include('frontend.layouts.menu-left')
+                        @endif
                     </div>
                     <div class="col-sm-9 padding-right">
                         @yield('content')

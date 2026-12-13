@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('cmts', function (Blueprint $table) {
             $table->id();
             $table->text('cmt');
-            $table->unsignedBigInteger('id_user');
-            $table->unsignedBigInteger('id_blog');
+            $table->integer('id_user');
+            $table->integer('id_blog');
             $table->string('avatar_user')->nullable();
             $table->string('name_user');
-            $table->unsignedBigInteger('level')->default(0);
+            $table->integer('level')->default(0);
             $table->timestamps();
         });
     }
