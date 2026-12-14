@@ -37,7 +37,7 @@
                         <td><a href="">{{ $product->name }}</a></td>
                         <td>
                             @if(!empty($images) && isset($images[0]))
-                                <img src="{{ asset('upload/product/' . $product->id_user . '/hinh85_' . $images[0]) }}" alt="">
+                                <img src="{{ asset('upload/product/hinh85_' . $images[0]) }}" alt="">
                             @else
                                 <span style="color: #999;">Chưa có ảnh</span>
                             @endif
