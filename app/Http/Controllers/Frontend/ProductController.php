@@ -8,7 +8,7 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\Brand;
 use App\Http\Requests\Frontend\ProductRequest;
-
+use Intervention\Image\Laravel\Facades\Image;
 class ProductController extends Controller
 {
     public function myProduct()
@@ -30,6 +30,31 @@ class ProductController extends Controller
         if ($request->status == 1 && $request->sale) {
             $sale = $request->sale;
         }
+        $dataImages = [];
+        if ($request->hasFile('image')) {
+            $folder = public_path('upload/product/' . Auth::id());
+            if (!file_exists($folder)) {
+                mkdir($folder, 0777, true);
+            }
+
+            foreach ($request->file('image') as $file) {
+                $name = time() . '_' . $file->getClientOriginalName();
+                $name329 = 'hinh329_' . $name;
+                $name85 = 'hinh85_' . $name;
+
+                $image = Image::read($file);
+                $image->save($folder . '/' . $name);
+                $image->resize(329, 380)->save($folder . '/' . $name329);
+                $image->resize(85, 84)->save($folder . '/' . $name85);
+
+                $dataImages[] = $name;
+            }
+        }
+
+        $imageJson = null;
+        if (!empty($dataImages)) {
+            $imageJson = json_encode($dataImages);
+        }
 
         Product::create([
             'id_user'     => Auth::id(),
@@ -39,6 +64,7 @@ class ProductController extends Controller
             'id_brand'    => $request->id_brand,
             'status'      => $request->status,
             'sale'        => $sale,
+            'image'       => $imageJson,
             'company'     => $request->company,
             'detail'      => $request->detail,
         ]);

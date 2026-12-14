@@ -29,11 +29,18 @@
                 </tr>
             @else
                 @foreach($products as $product)
+                    @php
+                        $images = json_decode($product->image, true);
+                    @endphp
                     <tr>
                         <td><a href="">{{ $product->id }}</a></td>
                         <td><a href="">{{ $product->name }}</a></td>
                         <td>
-                            <span style="color: #999;">Chưa có ảnh</span>
+                            @if(!empty($images) && isset($images[0]))
+                                <img src="{{ asset('upload/product/' . $product->id_user . '/hinh85_' . $images[0]) }}" alt="">
+                            @else
+                                <span style="color: #999;">Chưa có ảnh</span>
+                            @endif
                         </td>
                         <td class="cart_price">
                             <p>${{ number_format($product->price) }}</p>

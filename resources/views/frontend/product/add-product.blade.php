@@ -53,7 +53,7 @@
             </div>
 
             <input type="text" name="company" placeholder="Company profile" value="{{ old('company') }}" />
-
+            <input type="file" name="image[]" multiple accept="image/*" style="padding-top: 8px;" />
             <textarea name="detail" rows="5" placeholder="Detail" style="margin-bottom: 15px;">{{ old('detail') }}</textarea>
 
             <button type="submit" class="btn btn-default">Signup</button>
@@ -63,6 +63,7 @@
 @endsection
 
 @section('js')
+
 <script>
     $(document).ready(function () {
         if ($('#status').val() == 1) {
