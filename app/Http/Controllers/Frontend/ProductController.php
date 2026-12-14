@@ -26,10 +26,9 @@ class ProductController extends Controller
 
     public function store(ProductRequest $request)
     {
-        if ($request->sale) {
+        $sale = 0;
+        if ($request->status == 1 && $request->sale) {
             $sale = $request->sale;
-        } else {
-            $sale = 0;
         }
 
         Product::create([

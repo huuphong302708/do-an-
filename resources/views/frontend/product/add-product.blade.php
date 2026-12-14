@@ -48,7 +48,7 @@
                 <option value="1" @if(old('status') == '1') selected @endif>Sale</option>
             </select>
 
-            <div style="margin-bottom: 10px;">
+            <div id="sale-box" style="display: none; margin-bottom: 10px;">
                 <input type="number" name="sale" value="{{ old('sale', 0) }}" style="width: 200px; display: inline-block;" /> %
             </div>
 
@@ -60,4 +60,22 @@
         </form>
     </div>
 </div>
+@endsection
+
+@section('js')
+<script>
+    $(document).ready(function () {
+        if ($('#status').val() == 1) {
+            $('#sale-box').show();
+        }
+
+        $('#status').change(function () {
+            if ($(this).val() == 1) {
+                $('#sale-box').show();
+            } else {
+                $('#sale-box').hide();
+            }
+        });
+    });
+</script>
 @endsection
