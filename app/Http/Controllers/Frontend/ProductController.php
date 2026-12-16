@@ -10,7 +10,6 @@ use App\Models\Brand;
 use App\Http\Requests\Frontend\ProductRequest;
 use Intervention\Image\Laravel\Facades\Image;
 
-
 class ProductController extends Controller
 {
     public function myProduct()
