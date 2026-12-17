@@ -35,6 +35,9 @@ Route::middleware(['member'])->group(function () {
     Route::get('/account/my-product', [FeProductController::class, 'myProduct'])->name('account.my-product');
     Route::get('/account/add-product', [FeProductController::class, 'create'])->name('account.add-product');
     Route::post('/account/add-product', [FeProductController::class, 'store'])->name('account.add-product.post');
+    Route::get('/account/edit-product/{id}', [FeProductController::class, 'edit'])->name('account.edit-product');
+    Route::post('/account/edit-product/{id}', [FeProductController::class, 'update'])->name('account.edit-product.post');
+    Route::get('/account/delete-product/{id}', [FeProductController::class, 'delete'])->name('account.delete-product');
 });
 
 Auth::routes();
