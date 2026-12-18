@@ -172,4 +172,21 @@ class ProductController extends Controller
 
         return redirect()->route('account.my-product')->with('success', 'Xóa sản phẩm thành công!');
     }
+
+    public function detail($id)
+    {
+        $product = Product::find($id);
+        if (!$product) {
+            return redirect()->route('home');
+        }
+
+        $brand = Brand::find($product->id_brand);
+
+        $images = [];
+        if ($product->image) {
+            $images = json_decode($product->image, true);
+        }
+
+        return view('frontend.product.detail', compact('product', 'brand', 'images'));
+    }
 }
