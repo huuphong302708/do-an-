@@ -105,12 +105,12 @@
 
         $('.small-image-link').click(function (e) {
             e.preventDefault();
-            var smallSrc = $(this).find('img').attr('src');
-            var mediumSrc = smallSrc.replace('hinh85_', 'hinh329_');
-            var fullSrc = smallSrc.replace('hinh85_', '');
+            var hinhNho = $(this).find('img').attr('src');
+            var hinhLon = hinhNho.replace('hinh85_', 'hinh329_');
+            var hinhGoc = hinhNho.replace('hinh85_', '');
 
-            $('#main-image').attr('src', mediumSrc);
-            $('#zoom-link').attr('href', fullSrc);
+            $('#main-image').attr('src', hinhLon);
+            $('#zoom-link').attr('href', hinhGoc);
         });
     });
 </script>
