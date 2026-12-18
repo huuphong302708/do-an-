@@ -54,8 +54,8 @@
             <span>
                 <span>US ${{ number_format($product->price) }}</span>
                 <label>Quantity:</label>
-                <input type="text" value="1" />
-                <button type="button" class="btn btn-fefault cart">
+                <input type="text" value="1" id="cart-qty" />
+                <button type="button" class="btn btn-fefault cart" id="btn-add-cart-detail" data-id="{{ $product->id }}">
                     <i class="fa fa-shopping-cart"></i>
                     Add to cart
                 </button>
@@ -111,6 +111,30 @@
 
             $('#main-image').attr('src', hinhLon);
             $('#zoom-link').attr('href', hinhGoc);
+        });
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        $('#btn-add-cart-detail').click(function () {
+            var productId = $(this).data('id');
+            var qty = $('#cart-qty').val();
+
+            $.ajax({
+                type: 'POST',
+                url: "{{ url('/cart/add') }}",
+                data: {
+                    id: productId,
+                    qty: qty
+                },
+                success: function (res) {
+                    $('#cart-count').text(res.totalQty);
+                    alert('Đã thêm sản phẩm vào giỏ hàng!');
+                }
+            });
         });
     });
 </script>

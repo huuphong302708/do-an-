@@ -12,6 +12,7 @@ use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\MemberController;
 use App\Http\Controllers\Frontend\BlogController as FeBlogController;
 use App\Http\Controllers\Frontend\ProductController as FeProductController;
+use App\Http\Controllers\Frontend\CartController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -30,6 +31,8 @@ Route::post('/blog/rate', [FeBlogController::class, 'rate'])->name('fe.blog.rate
 Route::post('/blog/cmt', [FeBlogController::class, 'comment'])->name('fe.blog.cmt');
 
 Route::get('/product/detail/{id}', [FeProductController::class, 'detail'])->name('product.detail');
+
+Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
 
 Route::middleware(['member'])->group(function () {
     Route::get('/account/update', [MemberController::class, 'showAccount'])->name('account.update');

@@ -27,7 +27,7 @@
                             @endif
                             <h2>${{ number_format($product->price) }}</h2>
                             <p>{{ $product->name }}</p>
-                            <a href="{{ url('/product/detail/' . $product->id) }}" class="btn btn-default add-to-cart">
+                            <a href="#" class="btn btn-default add-to-cart btn-add-cart" data-id="{{ $product->id }}">
                                 <i class="fa fa-shopping-cart"></i>Add to cart
                             </a>
                         </div>
@@ -35,7 +35,7 @@
                             <div class="overlay-content">
                                 <h2>${{ number_format($product->price) }}</h2>
                                 <p><a href="{{ url('/product/detail/' . $product->id) }}" style="color: #fff;">{{ $product->name }}</a></p>
-                                <a href="{{ url('/product/detail/' . $product->id) }}" class="btn btn-default add-to-cart">
+                                <a href="#" class="btn btn-default add-to-cart btn-add-cart" data-id="{{ $product->id }}">
                                     <i class="fa fa-shopping-cart"></i>Add to cart
                                 </a>
                             </div>
@@ -51,4 +51,33 @@
             </div>
         @endforeach
     </div>
+@endsection
+
+@section('js')
+<script>
+    $(document).ready(function () {
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        $('.btn-add-cart').click(function (e) {
+            e.preventDefault();
+            var productId = $(this).data('id');
+
+            $.ajax({
+                type: 'POST',
+                url: "{{ url('/cart/add') }}",
+                data: {
+                    id: productId
+                },
+                success: function (res) {
+                    $('#cart-count').text(res.totalQty);
+                    alert('Đã thêm sản phẩm vào giỏ hàng!');
+                }
+            });
+        });
+    });
+</script>
 @endsection

@@ -64,7 +64,15 @@
                             @endif
                             <li><a href=""><i class="fa fa-star"></i> Wishlist</a></li>
                             <li><a href="{{ url('/checkout') }}"><i class="fa fa-crosshairs"></i> Checkout</a></li>
-                            <li><a href="{{ url('/cart') }}"><i class="fa fa-shopping-cart"></i> Cart</a></li>
+                            @php
+                                $cartTotalQty = 0;
+                                if (session()->has('cart')) {
+                                    foreach (session('cart') as $item) {
+                                        $cartTotalQty = $cartTotalQty + $item['qty'];
+                                    }
+                                }
+                            @endphp
+                            <li><a href="{{ url('/cart') }}"><i class="fa fa-shopping-cart"></i> Cart (<span id="cart-count">{{ $cartTotalQty }}</span>)</a></li>
                             @if(Auth::check() && Auth::user()->level == 0)
                                 <li><a href="{{ url('/member/logout') }}"><i class="fa fa-unlock"></i> Logout</a></li>
                             @else
