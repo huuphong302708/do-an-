@@ -34,6 +34,10 @@ Route::get('/product/detail/{id}', [FeProductController::class, 'detail'])->name
 
 Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
 
+// Hiển thị và cập nhật giỏ hàng
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/update', [CartController::class, 'update'])->name('cart.update');
+
 Route::middleware(['member'])->group(function () {
     Route::get('/account/update', [MemberController::class, 'showAccount'])->name('account.update');
     Route::post('/account/update', [MemberController::class, 'updateAccount'])->name('account.update.post');
