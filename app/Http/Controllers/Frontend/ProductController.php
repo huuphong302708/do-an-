@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Product;
 use App\Models\Category;
@@ -188,5 +189,16 @@ class ProductController extends Controller
         }
 
         return view('frontend.product.detail', compact('product', 'brand', 'images'));
+    }
+   //tim kiem
+    public function search(Request $request)
+    {
+        $keyword = $request->keyword;
+
+        $products = Product::where('name', 'LIKE', '%' . $keyword . '%')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view('frontend.product.search', compact('products', 'keyword'));
     }
 }

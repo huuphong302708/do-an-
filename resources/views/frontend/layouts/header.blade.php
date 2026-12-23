@@ -122,7 +122,10 @@
                 </div>
                 <div class="col-sm-3">
                     <div class="search_box pull-right">
-                        <input type="text" placeholder="Search"/>
+                        {{-- Form tìm kiếm sản phẩm theo tên --}}
+                        <form action="{{ url('/search') }}" method="GET">
+                            <input type="text" name="keyword" placeholder="Search" value="{{ request('keyword') }}" />
+                        </form>
                     </div>
                 </div>
             </div>
