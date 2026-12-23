@@ -13,6 +13,9 @@ use App\Http\Controllers\Frontend\MemberController;
 use App\Http\Controllers\Frontend\BlogController as FeBlogController;
 use App\Http\Controllers\Frontend\ProductController as FeProductController;
 use App\Http\Controllers\Frontend\CartController;
+use App\Http\Controllers\MailController;
+use App\Http\Controllers\Frontend\CheckoutController;
+
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -38,6 +41,10 @@ Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/update', [CartController::class, 'update'])->name('cart.update');
 
+// Đặt hàng và gửi mail
+Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+Route::post('/checkout', [CheckoutController::class, 'order'])->name('checkout.order');
+
 Route::middleware(['member'])->group(function () {
     Route::get('/account/update', [MemberController::class, 'showAccount'])->name('account.update');
     Route::post('/account/update', [MemberController::class, 'updateAccount'])->name('account.update.post');
@@ -51,6 +58,9 @@ Route::middleware(['member'])->group(function () {
     Route::post('/account/edit-product/{id}', [FeProductController::class, 'update'])->name('account.edit-product.post');
 
     Route::get('/account/delete-product/{id}', [FeProductController::class, 'delete'])->name('account.delete-product');
+
+    Route::get('/send-mail', [MailController::class, 'index'])->name('send.mail');
+
 });
 
 Auth::routes();

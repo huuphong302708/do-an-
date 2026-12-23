@@ -9,6 +9,12 @@
 
 
 @section('content')
+    @if(session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <div class="features_items">
         <h2 class="title text-center">Features Items</h2>
 

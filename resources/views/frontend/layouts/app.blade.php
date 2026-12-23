@@ -35,7 +35,7 @@
     <section>
         <div class="container">
             <div class="row">
-                @if(!request()->is('member/login', 'member/register', 'cart*'))
+                @if(!request()->is('member/login', 'member/register', 'cart*', 'checkout*'))
                     <div class="col-sm-3">
                         @if(Route::is('account.*'))
                             @include('frontend.layouts.menu-account')
