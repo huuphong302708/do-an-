@@ -35,16 +35,13 @@ Route::post('/blog/cmt', [FeBlogController::class, 'comment'])->name('fe.blog.cm
 
 Route::get('/product/detail/{id}', [FeProductController::class, 'detail'])->name('product.detail');
 
-// Tìm kiếm sản phẩm theo tên
 Route::get('/search', [FeProductController::class, 'search'])->name('product.search');
 
 Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
 
-// Hiển thị và cập nhật giỏ hàng
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/update', [CartController::class, 'update'])->name('cart.update');
 
-// Đặt hàng và gửi mail
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::post('/checkout', [CheckoutController::class, 'order'])->name('checkout.order');
 
